@@ -1,0 +1,39 @@
+def write_note(): 
+    message = input("Enter a note: ").strip()
+    
+    with open("notes.txt", "w") as file:
+        file.write(message + "\n")
+    
+    print("\nNote saved successfully!")
+
+
+def read_notes():
+    try:
+        with open("notes.txt", "r") as file:
+            content = file.read()
+            print("\nFile Content:")
+            print(content if content else "(No content)")
+    except FileNotFoundError:
+        print("\nFile not found!")
+
+
+def append_note():
+    new_message = input("\nEnter another note: ").strip()
+    
+    with open("notes.txt", "a") as file:
+        file.write(new_message + "\n")
+    
+    print("\nNote added successfully!")
+
+
+def main():
+    try:
+        write_note()        
+        read_notes()        
+        append_note()       
+        read_notes()        
+
+    except Exception as e:
+        print("\nAn error occurred:", e)
+
+main() 
